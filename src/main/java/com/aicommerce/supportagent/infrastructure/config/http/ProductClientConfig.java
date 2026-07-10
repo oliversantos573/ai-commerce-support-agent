@@ -1,4 +1,4 @@
-package com.aicommerce.supportagent.infrastructure.config;
+package com.aicommerce.supportagent.infrastructure.config.http;
 
 import com.aicommerce.supportagent.adapters.outbound.product.client.ProductClient;
 import com.aicommerce.supportagent.infrastructure.config.properties.ProductServiceProperties;

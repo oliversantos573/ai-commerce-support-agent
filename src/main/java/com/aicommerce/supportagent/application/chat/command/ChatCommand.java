@@ -1,4 +1,8 @@
 package com.aicommerce.supportagent.application.chat.command;
 
-public class ChatCommand {
+public record ChatCommand(
+
+        String message
+
+) {
 }

@@ -1,2 +1,45 @@
+# Maven Wrapper script line endings
 /mvnw text eol=lf
 *.cmd text eol=crlf
+
+# Ollama enhancer local files
+.myollamaenhancer/
+
+# Build & compilation
+target/
+build/
+
+# Log files
+*.log
+
+# IDE & local configs
+*.iml
+.idea/
+.vscode/
+*.class
+
+# Dependencies
+*.jar
+*.war
+*.ear
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Maven Wrapper internals
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+
+# Temporary files
+*.swp
+*.swo
+*~
+
+# Sensitive configs
+application.properties
+application.yml

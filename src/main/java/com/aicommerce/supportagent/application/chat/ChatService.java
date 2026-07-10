@@ -1,24 +1,30 @@
 package com.aicommerce.supportagent.application.chat;
 
-import com.aicommerce.supportagent.domain.prompt.Prompt;
-import com.aicommerce.supportagent.domain.shired.port.out.ChatModelPort;
+import com.aicommerce.supportagent.application.agent.AiCommerceAgent;
+import com.aicommerce.supportagent.application.chat.command.ChatCommand;
+import com.aicommerce.supportagent.application.chat.result.ChatResult;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ChatService implements ChatUseCase {
 
-    private final ChatModelPort chatModelPort;
+    private static final Logger log =
+            LoggerFactory.getLogger(ChatService.class);
 
-    public ChatService(ChatModelPort chatModelPort) {
-        this.chatModelPort = chatModelPort;
+    private final AiCommerceAgent aiCommerceAgent;
+
+    public ChatService(AiCommerceAgent aiCommerceAgent) {
+        this.aiCommerceAgent = aiCommerceAgent;
     }
 
     @Override
     public ChatResult chat(ChatCommand command) {
 
-        Prompt prompt = new Prompt(command.message());
+        log.info("Starting chat.");
 
-        String response = chatModelPort.chat(prompt);
+        String response = aiCommerceAgent.chat(command.message());
 
         return new ChatResult(response);
     }
